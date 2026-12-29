@@ -1,0 +1,17 @@
+AYKO WRAPPED 2026
+
+Para verlo: descomprime la carpeta y abre index.html con doble clic.
+
+FOTOS: ponlas en la carpeta "fotos" con estos nombres (en .jpg):
+  foto1.jpg  Ayko
+  foto2.jpg  Acuario
+  foto3.jpg  Primeras salidas
+  foto4.jpg  Comiendo juntos
+  foto5.jpg  Besitos
+  foto6.jpg  Ustedes dos
+Si falta alguna, sale un cuadro con un emoji.
+
+MÚSICA (opcional): guarda una canción como musica/cancion.mp3
+y aparecerá un botón arriba a la derecha.
+
+TEXTOS: se cambian en index.html. La carta está en la diapositiva 15.

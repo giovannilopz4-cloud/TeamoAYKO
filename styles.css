@@ -1,0 +1,130 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+
+body {
+  font-family: 'Poppins', system-ui, sans-serif;
+  color: #fff;
+  background: linear-gradient(135deg, #2b0a3d, #7a1450);
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow: hidden;
+}
+
+/* Pantalla tipo historia */
+#app {
+  position: relative;
+  width: min(100vw, 430px);
+  height: 100vh;
+  height: min(100dvh, 860px);
+  overflow: hidden;
+  border-radius: 24px;
+  box-shadow: 0 20px 60px #0008;
+}
+@media (max-width: 430px) { #app { border-radius: 0; } }
+
+.slide {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: safe center;
+  gap: 14px;
+  padding: 64px 24px 80px;
+  text-align: center;
+  overflow-y: auto;
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(.94);
+  transition: opacity .45s, transform .45s, visibility .45s;
+}
+.slide.activa { opacity: 1; visibility: visible; transform: none; }
+.slide.activa > * { animation: subir .6s both; }
+.slide.activa > :nth-child(2) { animation-delay: .1s; }
+.slide.activa > :nth-child(3) { animation-delay: .2s; }
+.slide.activa > :nth-child(4) { animation-delay: .3s; }
+.slide.activa > :nth-child(n+5) { animation-delay: .4s; }
+@keyframes subir { from { opacity: 0; translate: 0 24px; } }
+
+/* Colores */
+.t-rosa    { background: linear-gradient(160deg, #ff5f9e, #b5179e 60%, #7209b7); }
+.t-morado  { background: linear-gradient(160deg, #7b2ff7, #4a0d8f 55%, #f107a3); }
+.t-rojo    { background: linear-gradient(160deg, #ff4d6d, #c9184a 55%, #590d22); }
+.t-azul    { background: linear-gradient(160deg, #3a86ff, #5b2ee5 60%, #c33bd6); }
+.t-noche   { background: linear-gradient(160deg, #10002b, #3c096c 60%, #9d4edd); }
+.t-naranja { background: linear-gradient(160deg, #f77f00, #e5386d 60%, #8e2477); }
+.t-verde   { background: linear-gradient(160deg, #0b8f7a, #146c94 60%, #5a2a9d); }
+
+h1 { font: 400 4rem/1.25 'Pacifico', cursive; text-shadow: 0 4px 0 #0003; }
+h2 { font-size: 1.6rem; font-weight: 800; line-height: 1.2; }
+h2.enorme { font-size: 2.4rem; color: #ffe66d; }
+.grande { font: 400 2rem/1.35 'Pacifico', cursive; color: #ffe66d; }
+.mini { font-size: .75rem; opacity: .85; }
+.etiqueta { background: #ffffff2b; padding: 6px 16px; border-radius: 99px; font-size: .85rem; }
+.numero { display: block; font-size: 4.2rem; font-weight: 800; color: #ffe66d; line-height: 1.1; }
+.numero.chico { font-size: 2.2rem; }
+.corazon-grande { font-size: 5rem; }
+.slide.activa .corazon-grande { animation: latido 1.2s infinite; }
+@keyframes latido { 15%, 45% { scale: 1.18; } 30%, 60% { scale: 1; } }
+
+.dos, .rejilla, .album { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: 100%; }
+.caja { background: #ffffff24; border-radius: 18px; padding: 16px 8px; }
+
+button { font: inherit; color: inherit; cursor: pointer; border: 0; }
+.boton { background: #fff; color: #b5179e; font-weight: 800; padding: 14px 24px; border-radius: 99px; box-shadow: 0 6px 0 #0003; }
+.boton:active { translate: 0 4px; box-shadow: 0 2px 0 #0003; }
+.enlace { background: none; text-decoration: underline; font-size: .85rem; }
+
+.carta { display: grid; min-height: 104px; padding: 12px; border-radius: 18px; background: #ffffff24; font-weight: 600; font-size: .9rem; transition: background .3s, rotate .3s; }
+.carta span { grid-area: 1 / 1; align-self: center; transition: opacity .3s; }
+.carta span:last-child { opacity: 0; }
+.carta.abierta { background: #fff; color: #7209b7; rotate: -1.5deg; }
+.carta.abierta span:first-child { opacity: 0; }
+.carta.abierta span:last-child { opacity: 1; }
+
+.chips { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.chips li { background: #fff; color: #9d174d; font-weight: 600; padding: 12px 18px; border-radius: 99px; }
+.chips li:nth-child(odd) { rotate: -3deg; }
+.chips li:nth-child(even) { rotate: 3deg; }
+.lista { list-style: none; width: 100%; display: grid; gap: 9px; text-align: left; }
+.lista li { background: #ffffff24; border-radius: 14px; padding: 10px 14px; font-size: .92rem; }
+.linea { list-style: none; width: 100%; text-align: left; border-left: 3px dashed #fff9; margin-left: 10px; }
+.linea li { position: relative; padding: 0 0 14px 22px; font-size: .9rem; }
+.linea li::before { content: '💗'; position: absolute; left: -13px; top: 0; }
+.linea b { display: block; color: #ffe66d; font-size: 1.05rem; }
+
+.polaroid { background: #fff; color: #590d22; padding: 8px 8px 6px; border-radius: 6px; width: 200px; rotate: -3deg; box-shadow: 0 10px 25px #0005; flex-shrink: 0; }
+.polaroid img, .hueco { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; }
+.hueco { display: grid; place-items: center; font-size: 3.5rem; background: linear-gradient(135deg, #ffd6e7, #e0c3fc); }
+.polaroid figcaption { font-family: 'Pacifico', cursive; font-size: .9rem; padding-top: 4px; }
+.album .polaroid { width: 100%; }
+.album .polaroid:nth-child(even) { rotate: 3deg; }
+
+.disco { width: 150px; height: 150px; flex-shrink: 0; border-radius: 50%; display: grid; place-items: center; font-size: 3.5rem;
+  background: radial-gradient(circle, #f72585 0 28%, #111 29% 45%, #333 46% 48%, #111 49%); }
+.slide.activa .disco { animation: girar 6s linear infinite; }
+@keyframes girar { to { rotate: 360deg; } }
+
+blockquote { font: 400 2rem/1.55 'Pacifico', cursive; }
+.carta-amor { background: #fff; color: #590d22; border-radius: 16px; padding: 18px; font-size: .92rem; }
+
+/* Controles */
+#barras { position: absolute; top: 14px; left: 14px; right: 14px; display: flex; gap: 4px; z-index: 5; }
+#barras i { flex: 1; height: 4px; border-radius: 4px; background: #ffffff4d; }
+#barras i.vista { background: #fff; }
+nav { position: absolute; bottom: 16px; left: 20px; right: 20px; display: flex; justify-content: space-between; align-items: center; z-index: 5; font-size: .8rem; }
+nav button, #musicaBtn { width: 44px; height: 44px; border-radius: 50%; background: #0004; font-size: 1.5rem; line-height: 1; }
+nav button:disabled { opacity: .25; cursor: default; }
+#musicaBtn { position: absolute; top: 28px; right: 14px; font-size: 1.1rem; z-index: 6; }
+
+/* Corazones y confeti */
+#corazones { opacity: .7; position: fixed; inset: 0; pointer-events: none; z-index: 10; overflow: hidden; }
+#corazones span { position: absolute; bottom: -40px; animation: flotar linear forwards; }
+@keyframes flotar { to { translate: 0 -115vh; rotate: 40deg; opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+  #corazones { display: none; }
+}
